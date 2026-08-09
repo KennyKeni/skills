@@ -113,9 +113,9 @@ For every consequential classification, record:
 
 Use these mappings:
 
-- routine `scout`: native Codex with `gpt-5.6-luna` at high effort;
+- routine `scout`: native Codex with `gpt-5.6-luna` at max effort;
 - consequential `scout`: native Codex with `gpt-5.6-sol` at medium effort;
-- routine `worker`: native Codex with `gpt-5.6-luna` at high effort;
+- routine `worker`: native Codex with `gpt-5.6-luna` at max effort;
 - consequential `worker`: native Codex with `gpt-5.6-sol` at medium effort;
 - every `validator`: fresh native Codex with `gpt-5.6-sol` at high effort.
 

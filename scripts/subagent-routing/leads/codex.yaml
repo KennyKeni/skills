@@ -22,9 +22,9 @@ lanes:
     default: true
     external: false
     routes:
-      routine_scout: {executor: native, model: gpt-5.6-luna, effort: high}
+      routine_scout: {executor: native, model: gpt-5.6-luna, effort: max}
       consequential_scout: {executor: native, model: gpt-5.6-sol, effort: medium}
-      routine_worker: {executor: native, model: gpt-5.6-luna, effort: high}
+      routine_worker: {executor: native, model: gpt-5.6-luna, effort: max}
       consequential_worker: {executor: native, model: gpt-5.6-sol, effort: medium}
       validator: {executor: native, model: gpt-5.6-sol, effort: high, fresh: true}
 

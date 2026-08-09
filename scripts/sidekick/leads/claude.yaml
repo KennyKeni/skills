@@ -13,7 +13,7 @@ setups:
     title: Luna via Codex CLI
     selection_label: Luna through the Codex CLI
     default: true
-    effort: xhigh
+    effort: max
     validator: &default_validator
       {executor: lane, lane: claude-native, model_ref: validator, fresh: true}
 

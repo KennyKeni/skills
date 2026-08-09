@@ -40,6 +40,18 @@ lead_profiles:
     cache_rationale:
     minimum_poll_seconds: 60
 
+  - id: omp
+    lead_label: OMP-led
+    output: global/generated/omp/AGENTS.md
+    aliases: []
+    fragments:
+      - instructions/profiles/background-wait-omp.md.j2
+      - instructions/computer-use.md.j2
+    quiet_wait_seconds:
+    cache_window_seconds:
+    cache_rationale:
+    minimum_poll_seconds: 60
+
 harnesses:
   - id: native-codex
     family: codex-native

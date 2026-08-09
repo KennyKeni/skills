@@ -7,7 +7,7 @@ CLI session as the sidekick.
 
 ## Verify
 
-Use `gpt-5.6-luna` at xhigh effort for the persistent
+Use `gpt-5.6-luna` at max effort for the persistent
 sidekick. Retain the current main agent's model and reasoning effort, and pin
 the sidekick's model and effort explicitly rather than relying on user config.
 Verify the CLI once before the first assignment in the current context:
@@ -33,7 +33,7 @@ Start the sidekick with full write access so the same session can explore,
 edit, test, and repair:
 
 ```bash
-EFFORT=xhigh
+EFFORT=max
 command codex exec -C "$REPO" \
   --model gpt-5.6-luna \
   -c model_reasoning_effort="$EFFORT" \
@@ -61,7 +61,7 @@ After a formal return, write an authorized follow-up to a new prompt file and a
 new `OUT` path. `codex exec resume` has no `-C`; run it from the repository:
 
 ```bash
-EFFORT=xhigh
+EFFORT=max
 (cd "$REPO" \
   && SESSION_ID=$(rg -m1 -o '"thread_id":"([0-9a-fA-F-]+)"' -r '$1' "$EVENTS") \
   && command codex exec resume "$SESSION_ID" \

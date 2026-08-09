@@ -43,6 +43,12 @@ SETUP_TEMPLATE = "setup.md.j2"
 REGISTRY_TEMPLATE = "setups.md.j2"
 SKILL_TEMPLATE = "skill.md.j2"
 OPENAI_TEMPLATE = "openai.yaml.j2"
+OMP_APPEND_SYSTEM_TEMPLATE = "omp-profile/APPEND_SYSTEM.md.j2"
+OMP_SIDEKICK_TEMPLATE = "omp-profile/sidekick.md.j2"
+OMP_VALIDATOR_TEMPLATE = "omp-profile/validator.md.j2"
+OMP_OUTPUT_DIR = REPOSITORY_DIR / "global" / "generated" / "omp"
+OMP_PROFILE_DIR = OMP_OUTPUT_DIR / "profiles" / "sidekick"
+OMP_MANAGED_DIRS = (OMP_OUTPUT_DIR / "agents", OMP_PROFILE_DIR)
 LEAD_FIELDS = {"name", "skill_slug", "title", "openai_manifest", "native"}
 COMMON_FIELDS = {
     "slug",
@@ -89,6 +95,14 @@ def load_leads() -> list[dict[str, Any]]:
     slugs = [spec["lead"]["skill_slug"] for spec in leads]
     if len(slugs) != len(set(slugs)):
         raise SpecError("lead specs must use distinct skill_slug values")
+    omp_profile_leads = [
+        spec["lead"]["name"] for spec in leads if spec["omp_profile"]
+    ]
+    if len(omp_profile_leads) != 1:
+        raise SpecError(
+            "exactly one lead must own the OMP Sidekick profile; found: "
+            + (", ".join(omp_profile_leads) or "none")
+        )
     return leads
 
 
@@ -146,7 +160,18 @@ def load_spec(path: Path, harnesses: dict[str, dict[str, Any]]) -> dict[str, Any
     defaults = [setup for setup in setups if setup["default"] is True]
     if len(defaults) != 1:
         raise SpecError(f"{path.name} must define exactly one default setup")
-    return {"lead": lead, "setups": setups}
+    omp_profile = document.get("omp_profile", False)
+    if not isinstance(omp_profile, bool):
+        raise SpecError(f"{path.name} omp_profile must be a boolean")
+    if omp_profile and (
+        not lead["native"]
+        or defaults[0]["family"] != "codex-native"
+        or defaults[0]["validator"]["executor"] != "native"
+    ):
+        raise SpecError(
+            "omp_profile requires a native Codex lead, default worker, and validator"
+        )
+    return {"lead": lead, "setups": setups, "omp_profile": omp_profile}
 
 
 def prepare_setup(setup: dict[str, Any], raw: dict[str, Any], slug: str) -> None:
@@ -279,6 +304,9 @@ def render(leads: list[dict[str, Any]]) -> dict[Path, str]:
     registry_template = environment.get_template(REGISTRY_TEMPLATE)
     skill_template = environment.get_template(SKILL_TEMPLATE)
     openai_template = environment.get_template(OPENAI_TEMPLATE)
+    omp_append_system_template = environment.get_template(OMP_APPEND_SYSTEM_TEMPLATE)
+    omp_sidekick_template = environment.get_template(OMP_SIDEKICK_TEMPLATE)
+    omp_validator_template = environment.get_template(OMP_VALIDATOR_TEMPLATE)
     outputs: dict[Path, str] = {}
     for spec in leads:
         lead = spec["lead"]
@@ -307,6 +335,17 @@ def render(leads: list[dict[str, Any]]) -> dict[Path, str]:
                 openai_template.render(lead=lead, default_setup=default_setup).rstrip()
                 + "\n"
             )
+        if spec["omp_profile"]:
+            context = {"lead": lead, "default_setup": default_setup}
+            outputs[OMP_PROFILE_DIR / "APPEND_SYSTEM.md"] = (
+                omp_append_system_template.render(**context).rstrip() + "\n"
+            )
+            outputs[OMP_PROFILE_DIR / "agents" / "sidekick.md"] = (
+                omp_sidekick_template.render(**context).rstrip() + "\n"
+            )
+            outputs[OMP_PROFILE_DIR / "agents" / "validator.md"] = (
+                omp_validator_template.render(**context).rstrip() + "\n"
+            )
     return mark_generated_outputs(
         outputs, generator=Path(__file__).resolve(), relative_to=REPOSITORY_DIR
     )
@@ -319,6 +358,13 @@ def unexpected_references(
     for spec in leads:
         references_dir = SKILLS_DIR / spec["lead"]["skill_slug"] / "references"
         unexpected.extend(unexpected_markdown_outputs(references_dir, outputs))
+    expected = set(outputs)
+    for managed_dir in OMP_MANAGED_DIRS:
+        unexpected.extend(
+            path
+            for path in managed_dir.rglob("*")
+            if (path.is_file() or path.is_symlink()) and path not in expected
+        )
     return unexpected
 
 
@@ -329,9 +375,12 @@ def check(leads: list[dict[str, Any]], outputs: dict[Path, str]) -> int:
         print(f"All {len(outputs)} generated Sidekick files are current.")
         return 0
     for path in stale:
-        print(f"stale: {path.relative_to(SKILLS_DIR)}", file=sys.stderr)
+        print(f"stale: {path.relative_to(REPOSITORY_DIR)}", file=sys.stderr)
     for path in unexpected:
-        print(f"unexpected reference: {path.relative_to(SKILLS_DIR)}", file=sys.stderr)
+        print(
+            f"unexpected generated output: {path.relative_to(REPOSITORY_DIR)}",
+            file=sys.stderr,
+        )
     print("Run `task skills:sidekick:generate`.", file=sys.stderr)
     return 1
 
@@ -348,10 +397,10 @@ def main() -> int:
         return check(leads, outputs)
 
     removed = unexpected_references(leads, outputs)
-    trash_outputs(removed, relative_to=SKILLS_DIR)
+    trash_outputs(removed, relative_to=REPOSITORY_DIR)
     changed = write_outputs(outputs)
     for path in changed:
-        print(f"generated: {path.relative_to(SKILLS_DIR)}")
+        print(f"generated: {path.relative_to(REPOSITORY_DIR)}")
     if not changed and not removed:
         print(f"All {len(outputs)} generated Sidekick files were already current.")
     return 0
