@@ -4,10 +4,25 @@ x-snippets:
   no-fast-variant: &no_fast_variant Never substitute a `fast` variant.
 
 lead_profiles:
-  - id: codex
-    lead_label: Codex-led
-    output: global/generated/codex/CODEX.md
+  - id: codex-linux
+    lead_label: Codex-led on Linux
+    output: global/generated/codex/linux/CODEX.md
     aliases:
+      - global/generated/codex/linux/AGENTS.md
+    fragments:
+      - instructions/profiles/code-mode-concurrency.md.j2
+      - instructions/profiles/background-wait-quiet.md.j2
+    quiet_wait_seconds: 600
+    cache_window_seconds: 1800
+    cache_rationale: the documented GPT-5.6 minimum prompt-cache lifetime
+    minimum_poll_seconds:
+
+  - id: codex-macos
+    lead_label: Codex-led on macOS
+    output: global/generated/codex/macos/CODEX.md
+    aliases:
+      - global/generated/codex/macos/AGENTS.md
+      - global/generated/codex/CODEX.md
       - global/generated/codex/AGENTS.md
     fragments:
       - instructions/profiles/code-mode-concurrency.md.j2
@@ -40,10 +55,22 @@ lead_profiles:
     cache_rationale:
     minimum_poll_seconds: 60
 
-  - id: omp
-    lead_label: OMP-led
-    output: global/generated/omp/AGENTS.md
+  - id: omp-linux
+    lead_label: OMP-led on Linux
+    output: global/generated/omp/linux/AGENTS.md
     aliases: []
+    fragments:
+      - instructions/profiles/background-wait-omp.md.j2
+    quiet_wait_seconds:
+    cache_window_seconds:
+    cache_rationale:
+    minimum_poll_seconds: 60
+
+  - id: omp-macos
+    lead_label: OMP-led on macOS
+    output: global/generated/omp/macos/AGENTS.md
+    aliases:
+      - global/generated/omp/AGENTS.md
     fragments:
       - instructions/profiles/background-wait-omp.md.j2
       - instructions/computer-use.md.j2

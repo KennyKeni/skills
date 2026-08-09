@@ -98,8 +98,14 @@ tasks:
   skills:subagents:check:
     desc: Check every declarative subagent skill.
     deps:
+      - skills:subagents:test
       - skills:routing:check
       - skills:sidekick:check
+
+  skills:subagents:test:
+    desc: Test declarative subagent generation behavior.
+    cmds:
+      - uv run --script scripts/subagent_harnesses/test_platform_profiles.py
 
   skills:restore-global:
     desc: Restore global skills from the native global skills lock, respecting local per-skill agent overrides.

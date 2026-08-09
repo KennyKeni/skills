@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import stat
 import subprocess
 import tempfile
@@ -95,9 +96,18 @@ def _add_generated_notice(content: str, path: Path, generator_name: str) -> str:
 
 
 def trash_outputs(paths: list[Path], *, relative_to: Path) -> None:
+    command = _trash_command()
     for path in paths:
-        subprocess.run(["/usr/bin/trash", str(path)], check=True)
+        subprocess.run([*command, str(path)], check=True)
         print(f"removed: {path.relative_to(relative_to)}")
+
+
+def _trash_command() -> list[str]:
+    if trash := shutil.which("trash"):
+        return [trash]
+    if gio := shutil.which("gio"):
+        return [gio, "trash"]
+    raise FileNotFoundError("no recoverable trash command found (trash or gio)")
 
 
 def _write_atomic(path: Path, content: str) -> bool:

@@ -1,1 +1,1 @@
-CODEX.md
+macos/CODEX.md

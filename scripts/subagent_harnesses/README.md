@@ -9,7 +9,9 @@ Generators compose both dimensions into user-facing skills and references.
   family-specific configuration, including per-harness prose fields. Its
   `lead_profiles` entries also declare each global instruction output, any
   discovery aliases, the ordered instruction fragments to append, and the
-  timing values interpolated into those fragments.
+  timing values interpolated into those fragments. Platform-specific profiles
+  select platform-specific fragments and outputs explicitly; Linux profiles
+  omit the macOS-only AeroSpace instructions.
 - `catalog.py` validates and resolves harness configuration into workflow
   records, deriving uniform fields (`scout_model`, `worker_model`,
   `*_model_argument`) so templates never branch on how models were declared.
@@ -26,9 +28,13 @@ Generators compose both dimensions into user-facing skills and references.
   contains no profile branching. Exact timing values live only in
   `harnesses.yaml`; profile fragments refer to the active lead runtime's
   configured cadence without repeating numbers. Codex's canonical artifact is
-  `global/generated/codex/CODEX.md`; its sibling `AGENTS.md` is a generated
-  relative symlink for Codex discovery. The general profile owns the standalone
-  generic `global/generated/general/AGENTS.md`.
+  `global/generated/codex/<platform>/CODEX.md`; its sibling `AGENTS.md` is a
+  generated relative symlink for Codex discovery. The legacy files directly
+  under `global/generated/codex/` point to the macOS profile for compatibility.
+  OMP follows the same Linux/macOS split under `global/generated/omp/`, while
+  its platform-neutral Sidekick agent files remain under `profiles/`. The
+  general profile owns the standalone generic
+  `global/generated/general/AGENTS.md`.
 
 ## Three Axes, Three Mechanisms
 
