@@ -60,6 +60,24 @@ class PlatformProfileTests(unittest.TestCase):
             with self.subTest(relative_path=relative_path):
                 self.assertIn("AeroSpace", self.generated(relative_path))
 
+    def test_profiles_require_user_action_for_authentication_blockers(self) -> None:
+        for relative_path in (
+            "global/generated/codex/linux/CODEX.md",
+            "global/generated/codex/macos/CODEX.md",
+            "global/generated/omp/linux/AGENTS.md",
+            "global/generated/omp/macos/AGENTS.md",
+        ):
+            with self.subTest(relative_path=relative_path):
+                instructions = self.generated(relative_path)
+                self.assertIn(
+                    "Do not open or control Chrome or any other browser",
+                    instructions,
+                )
+                self.assertIn(
+                    "Ask the user to complete the required authentication",
+                    instructions,
+                )
+
 
 class TrashCommandTests(unittest.TestCase):
     def test_prefers_trash_command_when_available(self) -> None:

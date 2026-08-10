@@ -41,14 +41,23 @@ When a repository contains `.local/INDEX.md`, start there and use its gitignored
 
 Do not mention LLM or AI usage in comments, commit messages, PR descriptions, issue text, release notes, or other generated artifacts unless the user explicitly asks for it. Avoid attribution trailers, tool signatures, or provenance notes such as generated-by/co-authored-by lines.
 
+# Authentication Blockers
+
+When an operation is blocked because authentication is missing, expired, or
+otherwise invalid, treat authentication as user action.
+Do not open or control Chrome or any other browser, start an interactive login,
+OAuth, or device-code flow, enter credentials, or attempt to sign in to an
+account to debug the blocker.
+Ask the user to complete the required authentication and wait for confirmation
+before retrying the operation.
+
 # Cloudflare
 
 The `cf` command can be used to manage Cloudflare.
 Do not proactively check whether its credentials or session are expired. Do not
 inspect or decode tokens, compare token timestamps, or run a separate
 authentication check before using it. Run the requested `cf` operation
-directly and treat its result as authoritative; only troubleshoot
-authentication if that operation itself returns an authentication error.
+directly and treat its result as authoritative.
 
 # GitHub Comment Attachments
 
