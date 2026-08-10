@@ -53,7 +53,7 @@ the work folder:
   maintain two parallel records of the same content; external PRs, plans, and
   handoffs remain evidence or read-only references.
 - **The umbrella's work folder** holds resume-only context: the active stage,
-  feature, work item, PR, Git reference, agent and workspace ownership, owned
+  feature, work item, PR, Git reference, workspace ownership, owned
   claims, and the exact next action. Use the repository's local work-context
   convention — `work/<mission-slug>/` beside `.local/INDEX.md` by default —
   creating the folder when the mission starts and deleting it when the mission
@@ -144,10 +144,10 @@ Define a finite validation contract for the active mission or stage. Include:
 
 Record `quality-first` as the validation profile unless the invocation
 explicitly selects `balanced`. Do not downgrade the profile automatically to
-save time, cost, or agent capacity.
+save time or cost.
 
-Give assertions stable identifiers when several features or validators must
-refer to them.
+Give assertions stable identifiers when several features or reviews must refer
+to them.
 
 Define correctness independently of implementation. Do not weaken the contract
 to match code that has already been written.
@@ -184,10 +184,9 @@ define mission topology, and permitted issue and relationship mutations. For
 tracker-backed missions likely to surface work, establish issue-creation and
 relationship-mutation authority up front.
 
-For each evidenced gap, have the lead check duplicates and choose a disposition
-against the selected issue's acceptance contract. Subagents may identify and
-shape gaps; only the lead publishes tracker issues and applies authorized
-required relationships.
+For each evidenced gap, check duplicates and choose a disposition against the
+selected issue's acceptance contract. Publish tracker issues and apply required
+relationships only within the authorized mutation boundary.
 
 - Absorb a gap into the selected issue only when it is already within that
   issue's contract and does not warrant an independent ownership or validation

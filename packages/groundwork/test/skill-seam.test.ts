@@ -4,9 +4,10 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-// deliver-project consumes the policy that groundwork generates. The skill may
-// speak only the stable contract surface (verb vocabulary, .local/INDEX.md);
-// every tracker- or forge-specific mechanism lives in the generated policy.
+// deliver-project consumes the policy that groundwork generates while staying
+// independent of execution orchestration. It may speak only the stable
+// repository-policy contract; tracker, forge, and execution mechanisms live
+// outside the skill.
 const skillRoot = fileURLToPath(
   new URL("../../../skills/personal/deliver-project/", import.meta.url),
 );
@@ -36,10 +37,34 @@ const forbidden: readonly { label: string; pattern: RegExp }[] = [
   { label: "native sub-issue mechanics", pattern: /sub-issue/i },
 ];
 
+const executionCouplingForbidden: readonly { label: string; pattern: RegExp }[] = [
+  { label: "agent terminology", pattern: /\bagents?\b/i },
+  { label: "subagent terminology", pattern: /\bsubagents?\b/i },
+  { label: "delegation terminology", pattern: /\bdelegat(?:e|ed|es|ing|ion)\b/i },
+  { label: "lead role", pattern: /\bleads?\b/i },
+  { label: "scout role", pattern: /\bscouts?\b/i },
+  { label: "worker role", pattern: /\bworkers?\b/i },
+  { label: "validator role", pattern: /\bvalidators?\b/i },
+  { label: "routing mechanism", pattern: /\brouting\b/i },
+  { label: "Sidekick integration", pattern: /\bsidekick\b/i },
+  { label: "harness mechanism", pattern: /\bharness(?:es)?\b/i },
+  { label: "session mechanism", pattern: /\bsessions?\b/i },
+  { label: "spawn mechanism", pattern: /\bspawn(?:ed|ing|s)?\b/i },
+  { label: "execution lane", pattern: /\blanes?\b/i },
+];
+
 describe("deliver-project seam with generated policy", () => {
   it("keeps tracker and forge mechanics out of the skill", async () => {
     for (const source of await loadSkillSources()) {
       for (const rule of forbidden) {
+        expect(source.contents, `${rule.label} in ${source.path}`).not.toMatch(rule.pattern);
+      }
+    }
+  });
+
+  it("keeps execution orchestration out of the delivery workflow", async () => {
+    for (const source of await loadSkillSources()) {
+      for (const rule of executionCouplingForbidden) {
         expect(source.contents, `${rule.label} in ${source.path}`).not.toMatch(rule.pattern);
       }
     }
