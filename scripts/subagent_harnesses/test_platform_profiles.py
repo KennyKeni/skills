@@ -52,13 +52,16 @@ class PlatformProfileTests(unittest.TestCase):
             with self.subTest(relative_path=relative_path):
                 self.assertNotIn("AeroSpace", self.generated(relative_path))
 
-    def test_macos_profiles_include_aerospace(self) -> None:
-        for relative_path in (
-            "global/generated/codex/macos/CODEX.md",
-            "global/generated/omp/macos/AGENTS.md",
-        ):
-            with self.subTest(relative_path=relative_path):
-                self.assertIn("AeroSpace", self.generated(relative_path))
+    def test_macos_omp_profile_includes_aerospace(self) -> None:
+        self.assertIn(
+            "AeroSpace", self.generated("global/generated/omp/macos/AGENTS.md")
+        )
+
+    def test_codex_and_claude_profiles_use_only_shared_instructions(self) -> None:
+        profiles = load_lead_profiles()
+        for profile_id in ("codex-linux", "codex-macos", "claude"):
+            with self.subTest(profile_id=profile_id):
+                self.assertEqual(profiles[profile_id]["fragments"], [])
 
     def test_profiles_require_user_action_for_authentication_blockers(self) -> None:
         for relative_path in (

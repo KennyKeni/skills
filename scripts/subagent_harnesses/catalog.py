@@ -110,8 +110,8 @@ def load_lead_profiles(path: Path = CATALOG_PATH) -> dict[str, dict[str, Any]]:
             claimed_paths.add(alias)
 
         fragments = profile["fragments"]
-        if not isinstance(fragments, list) or not fragments:
-            raise CatalogError(f"{profile_id} fragments must be a non-empty list")
+        if not isinstance(fragments, list):
+            raise CatalogError(f"{profile_id} fragments must be a list")
         if len(fragments) != len(set(fragments)):
             raise CatalogError(f"{profile_id} fragments must not contain duplicates")
         for fragment in fragments:
