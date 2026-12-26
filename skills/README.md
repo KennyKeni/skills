@@ -17,11 +17,7 @@ global skill with:
 task skills:restore-global
 ```
 
-The restore task installs shared skills for Codex, Claude Code, and Zed by
-default. Before restoring, it removes stale copies of harness-specific skills,
-then installs Claude-only skills (`claude-subagent-routing`, `claude-sidekick`,
-`codex-first`, and `grok-first`) only for Claude Code and Codex-only skills
-(`codex-subagent-routing` and `codex-sidekick`) only for Codex.
+The restore task installs every recorded skill for Codex, Claude Code, and Zed.
 
 For a fresh install of a single skill:
 
