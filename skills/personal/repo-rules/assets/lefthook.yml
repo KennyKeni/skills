@@ -1,0 +1,25 @@
+# Replace the commands with the project's own. `lefthook install` enables them
+# for every checkout. Git sets GIT_* variables inside hooks, which would point
+# Git calls in tests at the wrong repository.
+min_version: 2.1.0
+pre-commit:
+  commands:
+    fmt:
+      run: FORMAT_CHECK
+    rules:
+      run: env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE node scripts/check-rules.mjs
+commit-msg:
+  commands:
+    attribution:
+      run: scripts/check-message.sh {1}
+# `files` keeps lefthook from skipping the checks. By default it compares with
+# the remote and skips when it finds no difference, as on some first pushes.
+pre-push:
+  piped: true
+  commands:
+    1-lint:
+      files: git ls-files
+      run: env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE LINT
+    2-test:
+      files: git ls-files
+      run: env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE TEST

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Repo Rules"
+  short_description: "Lean docs and enforced repository rules"
+  default_prompt: "Use $repo-rules to set up this repository's docs and enforce its rules."
+policy:
+  allow_implicit_invocation: false
