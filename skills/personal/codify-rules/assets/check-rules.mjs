@@ -7,6 +7,7 @@ import { dirname, join, normalize } from "node:path";
 
 // Settings -------------------------------------------------------------------
 const USER_DOCS = false; // true allows docs/user/*.md
+const LARGE = false; // true uses docs/README.md, docs/internals/ and docs/operations/
 const LIMITS = { "AGENTS.md": 4_000, "README.md": 4_000 }; // bytes
 const PAGE_LIMIT = 12_000;
 const FILE_LIMIT = 1_000_000;
@@ -43,15 +44,22 @@ if (errors.length === 0) {
   if (/agents\.md|claude\.md/i.test(read("README.md")))
     fail("README.md", "is for people. Put agent instructions in AGENTS.md");
 
-  const listed = new Set(links(read("AGENTS.md")).map((l) => l.split("#")[0]));
+  // The index must link every page: AGENTS.md, or docs/README.md in a large layout.
+  const index = LARGE ? "docs/README.md" : "AGENTS.md";
+  if (!existsSync(index)) fail(index, "missing");
+  const listed = new Set(
+    (existsSync(index) ? links(read(index)) : []).map((l) => normalize(join(dirname(index), l.split("#")[0]))),
+  );
   const pages = files.filter((p) => p.toLowerCase().endsWith(".md"));
   for (const p of pages) {
     const top = ["README.md", "AGENTS.md", "CLAUDE.md"].includes(p);
-    const page = /^docs\/[^/]+\.md$/.test(p);
+    const page = (LARGE ? /^docs\/(internals|operations)\/\d\d_[^/]+\.md$/ : /^docs\/[^/]+\.md$/).test(p);
     const user = USER_DOCS && /^docs\/user\/[^/]+\.md$/.test(p);
-    if (!top && !page && !user)
-      fail(p, "put lasting decisions in a docs/ page and notes in .local/");
-    if (page && !listed.has(p)) fail(p, "add it to the table in AGENTS.md");
+    if (!top && !page && !user && p !== index)
+      fail(p, LARGE
+        ? "use docs/internals/NN_name.md or docs/operations/NN_name.md, and .local/ for notes"
+        : "put lasting decisions in docs/<topic>.md and notes in .local/");
+    if (page && !listed.has(p)) fail(p, `link it from ${index}`);
 
     const size = lstatSync(p).size;
     const limit = LIMITS[p] ?? PAGE_LIMIT;

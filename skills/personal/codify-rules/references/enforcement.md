@@ -14,7 +14,7 @@ let hooks and CI call that.
 
 ## Good candidates
 
-- Markdown only in the allowed places, and every page linked from `AGENTS.md`
+- Markdown only in the allowed places, and every page linked from the index
 - Size limits for `AGENTS.md`, `README.md` and pages. Agents load these often.
 - Links, headings, file paths and task names in the docs that must exist
 - No agent instructions in `README.md`

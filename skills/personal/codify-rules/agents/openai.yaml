@@ -1,0 +1,6 @@
+interface:
+  display_name: "Codify Rules"
+  short_description: "Turn written rules into enforced checks"
+  default_prompt: "Use $codify-rules to turn this rule into a check: "
+policy:
+  allow_implicit_invocation: false

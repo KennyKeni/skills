@@ -1,0 +1,6 @@
+interface:
+  display_name: "Setup Docs"
+  short_description: "One-time docs layout for a repository"
+  default_prompt: "Use $setup-docs to set up this repository's docs."
+policy:
+  allow_implicit_invocation: false
