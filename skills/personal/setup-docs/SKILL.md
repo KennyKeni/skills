@@ -19,7 +19,6 @@ The model is [T3 Code](https://github.com/pingdotgg/t3code): its `AGENTS.md` and
 | --- | --- | --- |
 | `README.md` | People who use the project | What it is, install, run, links. No agent instructions |
 | `AGENTS.md` | Agents | What matters in this project, rules, commands, where code lives, which page to read |
-| `CLAUDE.md` | Claude Code | One line: `@AGENTS.md` |
 | `docs/` | Maintainers and agents | Decisions with reasons, limits that span components, hidden traps |
 | `docs/user/` | End users (optional) | How to do a task, in the product's voice. No internals |
 | `.local/` | This machine | Plans, reports, research, scratch. Never committed |
@@ -48,15 +47,17 @@ outside people contribute.
 3. Write `AGENTS.md` from [agents-template.md](assets/agents-template.md). Keep
    it short, because agents load it every time. Drop sections with nothing real
    to say.
-4. Write `CLAUDE.md` and, if it is missing, `README.md`. If either already has
-   other content, leave it and report it in step 8.
+4. Write `README.md` if it is missing. Do not create `CLAUDE.md`: Claude Code
+   2.1.277 and later reads `AGENTS.md` directly, but only when no `CLAUDE.md` or
+   `CLAUDE.local.md` exists. If one does and it does not import `@AGENTS.md`,
+   leave it and report in step 8 that it hides `AGENTS.md` from Claude Code.
 5. Write a page only when there is something a maintainer would get wrong
    without it. Take it from the code, history and the user. Never invent a
    reason. Two good pages beat eight empty ones.
-6. Global Git settings may ignore `AGENTS.md` and `CLAUDE.md`, and then Git
-   leaves them out of commits without a word. Check with `git check-ignore -v`
-   and add `!/AGENTS.md` and `!/CLAUDE.md` to `.gitignore` if needed. Ignore
-   `.local/`. If the instructions must stay private, stop and ask.
+6. Global Git settings may ignore `AGENTS.md`, and then Git leaves it out of
+   commits without a word. Check with `git check-ignore -v` and add
+   `!/AGENTS.md` to `.gitignore` if needed. Ignore `.local/`. If the
+   instructions must stay private, stop and ask.
 7. Check that every link, path and command you wrote exists.
 8. Report what you created and list existing docs that do not fit the layout.
    Let the user decide about those. Do not commit unless asked.

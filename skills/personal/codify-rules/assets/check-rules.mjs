@@ -36,11 +36,13 @@ const anchors = (text) =>
       l.replace(/^#+ /, "").trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, "").replaceAll(" ", "-"),
     );
 
-for (const p of ["README.md", "AGENTS.md", "CLAUDE.md"])
+for (const p of ["README.md", "AGENTS.md"])
   if (!existsSync(p)) fail(p, "missing");
   else if (!files.includes(p)) fail(p, `ignored by Git. Add !/${p} to .gitignore`);
 if (errors.length === 0) {
-  if (read("CLAUDE.md").trim() !== "@AGENTS.md") fail("CLAUDE.md", "only imports @AGENTS.md");
+  // Claude Code reads AGENTS.md itself, but not when a CLAUDE.md exists.
+  if (existsSync("CLAUDE.md") && read("CLAUDE.md").trim() !== "@AGENTS.md")
+    fail("CLAUDE.md", "hides AGENTS.md from Claude Code. Move its content there and delete it");
   if (/agents\.md|claude\.md/i.test(read("README.md")))
     fail("README.md", "is for people. Put agent instructions in AGENTS.md");
 
