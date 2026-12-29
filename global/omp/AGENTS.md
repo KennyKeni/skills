@@ -19,6 +19,7 @@
 
 # Services
 
+- Manage Dokploy from the linked MacBook. The VPS intentionally omits the CLI. Keep deployment credentials on the Mac and check for running work before restarting T3. For CLI 0.30.7 failures on lookups by ID, verify with the authenticated Dokploy API on the Mac.
 - Run `cf` directly. Never inspect tokens or preflight authentication. Troubleshoot only after an authentication error.
 - For GitHub comment attachments, use `gh image`. Install `drogers0/gh-image` if missing. Explain Keychain prompts and wait for approval. Never expose cookies or tokens, including via CLI arguments.
 - If uploads fail, report it and use GitHub’s web editor. Ask before using an assets branch or third-party host.
