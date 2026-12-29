@@ -25,7 +25,7 @@ For a fresh install of a single skill:
 npx -y skills@latest add KennyKeni/skills \
   -g --copy --full-depth \
   -a codex claude-code zed \
-  -s deliver-project \
+  -s codify-rules \
   -y
 ```
 
