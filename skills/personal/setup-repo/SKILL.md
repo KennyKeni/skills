@@ -8,10 +8,13 @@ disable-model-invocation: true
 
 ## Confirm the remote first
 
-1. Read repository instructions and check Git status. Identify the GitHub
-   owner and repository from the configured fetch and push URLs. Never print
-   credentials embedded in URLs. Verify the intended remote with GitHub,
-   including visibility and whether Issues is enabled.
+1. Read repository instructions and check Git status. List remote names with
+   `git remote`. Use `gh repo view --json nameWithOwner,visibility,hasIssuesEnabled`
+   for the GitHub identity and tracker settings. For multiple remotes, verify
+   which one is intended. Keep raw Git URLs out of tool output. To verify that
+   origin fetch and push both target the selected repository, compare them
+   locally with the verified owner/name and emit only a match result. Never
+   display remote configuration or credentials. Treat a mismatch as unresolved.
 2. A GitHub remote is mandatory. If missing, ask whether to connect an existing
    repository or create one. Confirm owner, name and visibility before creation.
    Wait for the user's choice before making changes. Never replace an existing
@@ -54,7 +57,8 @@ disable-model-invocation: true
 
 ## Verify
 
-Fetch the project page, check the GitHub tracker, verify links and run the
+Fetch the project page, confirm Issues is enabled from repository metadata,
+verify links and run the
 repository's relevant checks. Review the diff. A second run should reuse the
 same page and produce no additional edits. Report unresolved conflicts,
 migration candidates and missing access. Never claim setup is complete if
