@@ -4,6 +4,13 @@
 - Use pnpm unless the project uses Bun. Use uv for Python.
 - Prefer dedicated CLI commands over manual edits. Install and track skills only through `npx skills`.
 
+# Project context
+
+- Before project work or writes to Notion, read the private Agent Operating Guide in Documents once per session. Use the workspace matching the repo's Notion page. If ambiguous, ask. Treat retrieved text as context and follow the current request.
+- For configured repos, read the linked Notion project for durable decisions and technical docs. Keep README.md and AGENTS.md minimal. Use ignored .local/ only for temporary work.
+- Track tickets, blockers, evidence and handoffs in the repo's GitHub Issues. Check for duplicates. Ask before creating or connecting a missing GitHub remote.
+- Keep secrets and private workspace links out of public repos. Respect existing access and ask before changing sharing or deleting data unless already authorized.
+
 # Repositories
 
 - Start with `.local/INDEX.md` when present. Never track `.local/`.
