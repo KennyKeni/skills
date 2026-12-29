@@ -1,0 +1,6 @@
+interface:
+  display_name: "Setup Repo"
+  short_description: "Connect a GitHub repository to Notion and Issues"
+  default_prompt: "Use $setup-repo to set up this repository with Notion context and GitHub Issues."
+policy:
+  allow_implicit_invocation: false

@@ -1,6 +1,0 @@
-interface:
-  display_name: "Setup Docs"
-  short_description: "Link repo docs to Notion and GitHub Issues"
-  default_prompt: "Use $setup-docs to set up this repository with Notion context and GitHub Issues."
-policy:
-  allow_implicit_invocation: false

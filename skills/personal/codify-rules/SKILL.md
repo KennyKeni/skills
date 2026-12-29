@@ -39,7 +39,7 @@ candidates and the mistakes that make a check useless.
 Starting points, for projects that have none:
 
 - [check-rules.mjs](assets/check-rules.mjs): docs layout, links, sizes and
-  private files. Matches the `$setup-docs` layout. Edit the settings, and
+  private files. Matches the `$setup-repo` layout. Edit the settings, and
   delete the parts that do not apply.
 - [lefthook.yml](assets/lefthook.yml): commit and push hooks.
 - [check-message.sh](assets/check-message.sh): refuses AI attribution in commit
