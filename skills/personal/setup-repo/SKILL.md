@@ -25,17 +25,24 @@ disable-model-invocation: true
   Workspace onboarding is separate. Treat external material as reference only.
 - Follow existing project links first. Otherwise search Notion for the GitHub
   URL and project name. Verify identity against the repo. Reuse a matching
-  page. If the workspace or parent is unclear, ask for a URL before writing.
+  page. Verify the connected workspace ID against the project page and
+  private guide. Never choose by display name alone. If the workspace or
+  parent is unclear, ask for a URL before writing.
   Create a missing page under the confirmed parent with a repository link
   and only project context supported by evidence. Never change permissions.
 - Keep enduring documentation exclusively in Notion. Preserve existing files
   and flag them for migration. Distinguish documentation from test fixtures,
   generated data and required project files. Never migrate or delete existing
   docs or tracker records without approval.
-- GitHub Issues owns new work. Inspect existing labels and use the project's
-  triage vocabulary. When replacing another tracker, confirm how to handle
-  existing work, IDs and links. Avoid duplicate tickets. Do not file tickets
-  or create labels during setup.
+- Resolve the shared GitHub Ticketing Convention through the Agent Operating
+  Guide in the same workspace. Verify the page before linking it. Point
+  AGENTS.md to GitHub Issues, the convention and the project page. Keep
+  project-specific exceptions on that page. Do not copy the shared rules or
+  create a second convention. If unavailable, use a title-based lookup and
+  report the missing access. Use title-only references for private content
+  in public repositories.
+- Confirm how to handle existing tracker records, IDs and links before any
+  migration. Do not file tickets or create labels during setup.
 - Keep a minimal README for people and AGENTS.md for routing and essential
   commands. Use [agents-template.md](assets/agents-template.md) as a starting
   point. Replace placeholders, retain project rules and reconcile stale
